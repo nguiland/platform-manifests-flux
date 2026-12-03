@@ -1,0 +1,9 @@
+apiVersion: cicd.nguiland.io/v1alpha1
+kind: DependencyGraph
+metadata:
+  name: charts
+  namespace: platform
+spec:
+  repositories:
+    - name: charts-git-event-listener
+ 
