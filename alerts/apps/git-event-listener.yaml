@@ -1,0 +1,19 @@
+apiVersion: notification.toolkit.fluxcd.io/v1beta3
+kind: Alert
+metadata:
+  name: apps-git-event-listener
+  namespace: platform
+spec:
+  providerRef:
+    name: git-event-listener
+  inclusionList:
+    - "^stored artifact for commit '.*'$"
+  eventSeverity: info
+  eventMetadata:
+    eventListenerAddress: http://el-go-docker.tekton-triggers.svc.cluster.local:8080/
+    pipelineName: go-docker
+    contextDir: .
+    registrySubPath: platform/apps/git-event-listener
+  eventSources:
+    - kind: GitRepository
+      name: apps-git-event-listener
