@@ -4,3 +4,4 @@ resources:
   - alerts
   - dependency-graphs
   - git-repositories
+  - providers
