@@ -14,7 +14,7 @@ spec:
     pipelineName: helm-publish
     pipelineNamespace: tekton-triggers
     chartContext: .
-    registrySubpath: charts/git-event-listener
+    registrySubpath: charts
   eventSources:
     - kind: GitRepository
       name: charts-git-event-listener
