@@ -1,0 +1,20 @@
+apiVersion: notification.toolkit.fluxcd.io/v1beta3
+kind: Alert
+metadata:
+  name: charts-forgejo-registry-provisioner
+  namespace: platform
+spec:
+  providerRef:
+    name: git-event-listener
+  inclusionList:
+    - "^stored artifact for commit '.*'$"
+  eventSeverity: info
+  eventMetadata:
+    eventListenerAddress: http://el-helm-publish.tekton-triggers.svc.cluster.local:8080
+    pipelineName: helm-publish
+    pipelineNamespace: tekton-triggers
+    chartContext: .
+    registrySubpath: charts
+  eventSources:
+    - kind: GitRepository
+      name: charts-forgejo-registry-provisioner

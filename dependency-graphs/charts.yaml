@@ -5,5 +5,6 @@ metadata:
   namespace: platform
 spec:
   repositories:
+    - name: charts-forgejo-registry-provisioner
     - name: charts-git-event-listener
  
