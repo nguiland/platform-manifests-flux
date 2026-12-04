@@ -13,7 +13,7 @@ spec:
     eventListenerAddress: http://el-go-docker.tekton-triggers.svc.cluster.local:8080/
     pipelineName: go-docker
     contextDir: .
-    registrySubPath: platform/apps/forgejo-registry-provisioner
+    registrySubPath: apps/forgejo-registry-provisioner
   eventSources:
     - kind: GitRepository
       name: apps-forgejo-registry-provisioner
