@@ -1,7 +1,7 @@
 apiVersion: notification.toolkit.fluxcd.io/v1beta3
 kind: Alert
 metadata:
-  name: charts-git-event-listener
+  name: helm-publish
   namespace: platform
 spec:
   providerRef:
@@ -16,5 +16,7 @@ spec:
     chartContext: .
     registrySubpath: charts
   eventSources:
+    - kind: GitRepository
+      name: charts-forgejo-registry-provisioner
     - kind: GitRepository
       name: charts-git-event-listener
